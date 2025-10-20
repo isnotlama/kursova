@@ -1,0 +1,63 @@
+﻿<Window x:Class="KahootLikeApp.EditTestWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Редагування тесту" Height="700" Width="800" WindowState="Maximized">
+    <Grid Background="#dcdcde">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Button x:Name="BackButton" Content="Назад" Click="BackButton_Click" HorizontalAlignment="Right" Margin="0,10,10,0" Width="80" Style="{StaticResource MaterialDesignRaisedButton}"/>
+
+        <Border Grid.Row="1" MinWidth="400" Margin="15" Background="White" VerticalAlignment="Center" Padding="30" MaxWidth="700" CornerRadius="20">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="30" Color="LightGray" ShadowDepth="0"/>
+            </Border.Effect>
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="Редагування тесту" FontSize="20" FontWeight="Bold" Margin="0,0,0,20" TextAlignment="Center"/>
+
+                    <TextBlock Text="Додати нове питання" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                    <TextBox x:Name="questionTextBox" materialDesign:HintAssist.Hint="Текст питання" Style="{StaticResource MaterialDesignFloatingHintTextBox}" MaxLength="250"/>
+                    <ComboBox x:Name="difficultyComboBox" materialDesign:HintAssist.Hint="Складність (1-5)" Style="{StaticResource MaterialDesignComboBox}" Margin="0,10">
+                        <ComboBoxItem>1</ComboBoxItem>
+                        <ComboBoxItem>2</ComboBoxItem>
+                        <ComboBoxItem>3</ComboBoxItem>
+                        <ComboBoxItem>4</ComboBoxItem>
+                        <ComboBoxItem>5</ComboBoxItem>
+                    </ComboBox>
+                    <TextBox x:Name="option1TextBox" materialDesign:HintAssist.Hint="Варіант 1" Style="{StaticResource MaterialDesignFloatingHintTextBox}"/>
+                    <TextBox x:Name="option2TextBox" materialDesign:HintAssist.Hint="Варіант 2" Style="{StaticResource MaterialDesignFloatingHintTextBox}"/>
+                    <TextBox x:Name="option3TextBox" materialDesign:HintAssist.Hint="Варіант 3" Style="{StaticResource MaterialDesignFloatingHintTextBox}"/>
+                    <TextBox x:Name="option4TextBox" materialDesign:HintAssist.Hint="Варіант 4" Style="{StaticResource MaterialDesignFloatingHintTextBox}"/>
+                    <ComboBox x:Name="correctAnswerComboBox" materialDesign:HintAssist.Hint="Правильна відповідь (1-4)" Style="{StaticResource MaterialDesignComboBox}" Margin="0,10">
+                        <ComboBoxItem>1</ComboBoxItem>
+                        <ComboBoxItem>2</ComboBoxItem>
+                        <ComboBoxItem>3</ComboBoxItem>
+                        <ComboBoxItem>4</ComboBoxItem>
+                    </ComboBox>
+                    <Button Content="Додати питання" Click="AddQuestion_Click" Margin="0,20,0,20" Style="{StaticResource MaterialDesignRaisedButton}"/>
+
+                    <TextBlock Text="Список питань" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                        <ListView x:Name="questionsListView" MaxHeight="200">
+                            <ListView.View>
+                                <GridView>
+                                    <GridViewColumn Header="ID" DisplayMemberBinding="{Binding Id}" Width="60"/>
+                                    <GridViewColumn Header="Питання" DisplayMemberBinding="{Binding QuestionText}" Width="250"/>
+                                    <GridViewColumn Header="Варіанти відповідей" DisplayMemberBinding="{Binding Options}" Width="250"/>
+                                    <GridViewColumn Header="Правильна відповідь" DisplayMemberBinding="{Binding CorrectAnswer}" Width="150"/>
+                                    <GridViewColumn Header="Складність" DisplayMemberBinding="{Binding Difficulty}" Width="120"/>
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
+                    </ScrollViewer>
+                    <Button Content="Видалити питання" Click="DeleteQuestion_Click" Margin="0,20,0,10" Style="{StaticResource MaterialDesignRaisedButton}"/>
+                    <Button Content="Закрити" Click="Close_Click" Margin="0,10" Style="{StaticResource MaterialDesignRaisedButton}"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Window>
